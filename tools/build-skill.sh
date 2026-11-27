@@ -19,6 +19,9 @@ trap 'rm -rf "$STAGE_DIR"' EXIT
 
 cp "$ROOT_DIR/hiccai-xhs/SKILL.md" "$STAGE_DIR/SKILL.md"
 cp "$ROOT_DIR/hiccai-xhs/test-prompts.json" "$STAGE_DIR/test-prompts.json"
+if [ -d "$ROOT_DIR/hiccai-xhs/references" ]; then
+  cp -r "$ROOT_DIR/hiccai-xhs/references" "$STAGE_DIR/references"
+fi
 
 python3 - "$STAGE_DIR" "$ARCHIVE" <<'PY'
 import os
